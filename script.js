@@ -465,6 +465,7 @@ function openCollectionsManager() {
         <span class="collection-dot" style="--dot:${escapeHTML(collection.color || "#a9876a")}"></span>
         <div class="manager-row-copy"><strong>${escapeHTML(collection.name)}</strong><small>${count} ${count === 1 ? "referência" : "referências"}</small></div>
         <button class="secondary-button" data-manager-edit="${escapeHTML(collection.id)}">Editar</button>
+        <button class="secondary-button" data-manager-export="${escapeHTML(collection.id)}">Exportar</button>
         <button class="icon-button manager-delete" data-manager-delete="${escapeHTML(collection.id)}" aria-label="Excluir coleção"><svg><use href="#i-trash"></use></svg></button>
       </div>`;
   }).join("") : '<p class="collection-modal-note">Você ainda não criou nenhuma coleção.</p>';
@@ -477,7 +478,8 @@ function openCollectionsManager() {
 
   $("#managerAdd")?.addEventListener("click", () => openCollectionModal());
   $$("[data-manager-edit]").forEach((button) => button.addEventListener("click", () => openCollectionModal(button.dataset.managerEdit)));
-  $$("[data-manager-delete]").forEach((button) => button.addEventListener("click", () => {
+  $("[data-manager-export]").forEach((button) => button.addEventListener("click", () => exportCollection(button.dataset.managerExport)));
+  $("[data-manager-delete]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.managerDelete;
     const collection = collectionById(id);
     if (!collection || !window.confirm(`Excluir a coleção “${collection.name}”? As referências serão mantidas sem coleção.`)) return;
