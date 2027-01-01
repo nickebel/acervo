@@ -261,3 +261,15 @@ button { border: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Collection management */
+.manager-list { display: grid; gap: 2px; }
+.manager-row { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 2px; border-bottom: 1px solid #eee8df; }
+.manager-row-copy { display: grid; flex: 1; min-width: 0; gap: 4px; }
+.manager-row-copy strong { overflow: hidden; color: #4b4035; font-size: 11px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.manager-row-copy small { color: #a19689; font-size: 9px; }
+.manager-row .secondary-button { min-height: 30px; padding: 0 10px; font-size: 9px; }
+.manager-delete { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #eee2dc; border-radius: 5px; color: #a06c5d; }
+.manager-delete svg { width: 14px; height: 14px; }
+.manager-delete:hover { background: #f8eeeb; }
