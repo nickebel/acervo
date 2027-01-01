@@ -10,7 +10,7 @@ Um arquivo visual pessoal para guardar imagens, ideias e referências.
 
 ## Executar localmente
 
-Abra `index.html` no navegador. Para uma experiência mais consistente, use uma extensão de servidor local, como Live Server.
+Como o projeto usa módulos JavaScript, execute-o por um servidor local. No VS Code, abra a pasta e inicie **Live Server**; ou publique pelo GitHub Pages. Abrir `index.html` diretamente como arquivo pode bloquear os módulos no navegador.
 
 ## Publicar no GitHub Pages
 
